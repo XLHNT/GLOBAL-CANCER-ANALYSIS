@@ -1,0 +1,52 @@
+
+## Overview
+patients | unique_ids | first_year | last_year | countries | cancer_types | rows_with_nulls
+50000 | 50000 | 2015 | 2024 | 10 | 8 | 0
+
+## Stage vs outcomes (the plausibility test)
+Cancer_Stage | patients | pct | avg_survival_yrs | avg_cost_usd
+Stage 0 | 9889 | 19.8 | 5.02 | 52573.0
+Stage I | 10046 | 20.1 | 5.01 | 52674.0
+Stage II | 10124 | 20.2 | 5.0 | 52083.0
+Stage III | 10008 | 20.0 | 5.04 | 52708.0
+Stage IV | 9933 | 19.9 | 4.97 | 52302.0
+
+## Cancer type mix
+Cancer_Type | patients | pct | avg_survival_yrs | avg_cost_usd
+Colon | 6376 | 12.8 | 5.03 | 52167.0
+Prostate | 6308 | 12.6 | 5.02 | 52620.0
+Leukemia | 6266 | 12.5 | 5.01 | 52528.0
+Liver | 6249 | 12.5 | 5.02 | 52461.0
+Skin | 6231 | 12.5 | 4.98 | 51998.0
+Cervical | 6222 | 12.4 | 5.04 | 52362.0
+Breast | 6189 | 12.4 | 4.98 | 52484.0
+Lung | 6159 | 12.3 | 4.99 | 53131.0
+
+## Cost trend by year
+Year | patients | avg_cost_usd
+2015 | 5012 | 52319.0
+2016 | 5094 | 52534.0
+2017 | 5037 | 52475.0
+2018 | 4936 | 52772.0
+2019 | 5065 | 52458.0
+2020 | 5079 | 52329.0
+2021 | 4967 | 52420.0
+2022 | 4881 | 52452.0
+2023 | 4935 | 52115.0
+2024 | 4994 | 52797.0
+
+## Smoking vs survival
+smoking | patients | avg_survival_yrs | avg_severity
+1: low (<3) | 14800 | 5.01 | 4.24
+2: mid (3-7) | 20094 | 4.99 | 4.95
+3: heavy (7+) | 15106 | 5.03 | 5.66
+
+## What the severity score is made of (correlation with severity)
+smoking | genetic | air_pollution | alcohol | obesity | cost | survival | age
+0.48 | 0.48 | 0.37 | 0.36 | 0.25 | -0.47 | 0.0 | -0.0
+
+## Linear fit: severity ~ 5 risk factors + cost
+r_squared | 1.0000
+coefficients | intercept=2, Smoking=0.2, Genetic_Risk=0.2, Air_Pollution=0.15, Alcohol_Use=0.15, Obesity_Level=0.1, Treatment_Cost_USD=-2e-05
+
+self-check passed
