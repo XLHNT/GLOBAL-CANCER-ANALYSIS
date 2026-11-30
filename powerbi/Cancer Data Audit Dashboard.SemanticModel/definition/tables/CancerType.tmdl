@@ -1,0 +1,23 @@
+table CancerType
+
+	measure 'Patients by type' = SUM(CancerType[Patients])
+		formatString: #,0
+
+	column 'Cancer type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Cancer type
+
+	column Patients
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Patients
+
+	partition CancerType = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [#"Cancer type" = Text.Type, #"Patients" = Int64.Type], {{"Colon", 6376}, {"Prostate", 6308}, {"Leukemia", 6266}, {"Liver", 6249}, {"Skin", 6231}, {"Cervical", 6222}, {"Breast", 6189}, {"Lung", 6159}})
+				in
+					Source

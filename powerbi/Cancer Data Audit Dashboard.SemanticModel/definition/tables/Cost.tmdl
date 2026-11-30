@@ -1,0 +1,24 @@
+table Cost
+
+	measure 'Average treatment cost (USD)' = SUM(Cost[Cost])
+		formatString: $#,0
+
+	column Year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Cost
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Cost
+
+	partition Cost = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [#"Year" = Int64.Type, #"Cost" = Number.Type], {{2015, 52319.0}, {2016, 52534.0}, {2017, 52475.0}, {2018, 52772.0}, {2019, 52458.0}, {2020, 52329.0}, {2021, 52420.0}, {2022, 52452.0}, {2023, 52115.0}, {2024, 52797.0}})
+				in
+					Source

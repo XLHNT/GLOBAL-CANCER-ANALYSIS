@@ -1,0 +1,29 @@
+table Stage
+
+	measure 'Average survival (yrs)' = SUM(Stage[Survival])
+		formatString: 0.00
+
+	column Stage
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Stage
+
+	column Patients
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Patients
+
+	column Survival
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Survival
+
+	partition Stage = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [#"Stage" = Text.Type, #"Patients" = Int64.Type, #"Survival" = Number.Type], {{"Stage 0", 9889, 5.02}, {"Stage I", 10046, 5.01}, {"Stage II", 10124, 5.0}, {"Stage III", 10008, 5.04}, {"Stage IV", 9933, 4.97}})
+				in
+					Source

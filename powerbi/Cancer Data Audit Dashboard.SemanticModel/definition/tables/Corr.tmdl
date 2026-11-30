@@ -1,0 +1,23 @@
+table Corr
+
+	measure 'Correlation with severity' = SUM(Corr[r])
+		formatString: 0.00
+
+	column Factor
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Factor
+
+	column r
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: r
+
+	partition Corr = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [#"Factor" = Text.Type, #"r" = Number.Type], {{"Smoking", 0.48}, {"Genetic", 0.48}, {"Air pollution", 0.37}, {"Alcohol", 0.36}, {"Obesity", 0.25}, {"Cost", -0.47}})
+				in
+					Source

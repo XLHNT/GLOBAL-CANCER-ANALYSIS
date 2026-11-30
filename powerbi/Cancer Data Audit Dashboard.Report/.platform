@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Cancer Data Audit Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "43f59613-ad35-4860-9137-23b0b7d9f104"
+  }
+}

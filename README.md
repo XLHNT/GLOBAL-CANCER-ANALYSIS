@@ -1,6 +1,7 @@
 # Global Cancer Patients 2015–2024
 
 ![SQL](https://img.shields.io/badge/SQL-T--SQL%20%7C%20DuckDB-blue)
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)
 ![Domain](https://img.shields.io/badge/Domain-Healthcare-green)
 
 I started out asking which cancers, stages and risk factors should drive screening and funding decisions. The data couldn't answer that, and the reason became the project.
@@ -8,6 +9,10 @@ I started out asking which cancers, stages and risk factors should drive screeni
 **Data:** Kaggle "Global Cancer Patients 2015–2024" (`global_cancer_patients_2015_2024.csv`): 50,000 patients, 10 countries, 8 cancer types, 15 columns (risk factors on 0–10 scales, stage, treatment cost, survival years, severity score). No nulls, no duplicate IDs.
 
 **Tools:** SQL Server (T-SQL), 18 queries in [`Global Cancer Analysis.sql`](Global%20Cancer%20Analysis.sql) (key ones split out in [`sql/`](sql/)); DuckDB + Python in [`analysis/verify_findings.py`](analysis/verify_findings.py) reproduces every number below ([output](results/verified_output.txt)).
+
+![Power BI dashboard](powerbi/dashboard.png)
+
+**Power BI:** open [`powerbi/Cancer Data Audit Dashboard.pbip`](powerbi/Cancer%20Data%20Audit%20Dashboard.pbip) in Power BI Desktop and click **Refresh**. The numbers are embedded in the file, so it needs no data download or connection.
 
 ---
 
